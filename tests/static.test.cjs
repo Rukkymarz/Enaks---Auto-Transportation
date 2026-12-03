@@ -32,8 +32,10 @@ test('phone and email on every page; no unverified claims',()=>{
   assert.ok(h.includes('tel:+14043547930')&&h.includes('Eautotransport@mail.com'),p);
   assert.doesNotMatch(h,/\blicensed\b|\binsured\b|\bbonded\b|\bcertified\b|24\/7|years of experience|USDOT|award-winning|5-star/i,p);}
 });
-test('motion is accessible: pause control and reduced-motion rules exist',()=>{
- assert.match(read('index.html'),/class="motion-btn"[^>]*aria-pressed/);
+test('motion is accessible: no autoplay loop, keyboard showcase, reduced-motion rules',()=>{
+ const h=read('index.html');
+ assert.doesNotMatch(h,/animateMotion|repeatCount="indefinite"/);
+ assert.equal((h.match(/class="sc-trigger" type="button" aria-expanded="false" aria-controls="sc-panel-/g)||[]).length,4);
  assert.match(read('assets/site.css'),/prefers-reduced-motion: reduce/);
 });
 test('assets exist',()=>{for(const f of ['assets/site.css','assets/site.js','assets/favicon.svg','assets/hero-transport.webp','assets/hero-transport-small.webp','robots.txt'])assert.ok(existsSync(join(root,f)),f);});

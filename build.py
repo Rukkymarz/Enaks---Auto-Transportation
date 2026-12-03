@@ -86,18 +86,19 @@ def page(fname, title, desc, main):
 <meta name="description" content="{E(desc)}">
 {canon}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="assets/hero-transport.webp">
-<meta name="theme-color" content="#edf2f5">
+<meta name="theme-color" content="#f1e9dc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;350;400;450;500;600&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Didact+Gothic&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script src="assets/site.js" defer></script>
 </head>
 <body{" data-preview" if A.preview else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="shell head-in">
- <a class="brand" href="index.html" aria-label="ENAKS home"><b>ENAKS<i>.</i></b><small>AUTO AND TRANSPORTATIONS LLC</small></a>
+ <a class="brand" href="index.html" aria-label="ENAKS home"><svg class="logo-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1e2d4f"/><path d="M44.45 12.07A23.5 23.5 0 0 1 29.54 55.37" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M21.70 53.12A23.5 23.5 0 0 1 28.73 8.73" stroke="#8fae8b" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="M26 22.5h13.5M26 32h10M26 41.5h13.5M26 22.5v19" stroke="#f1e9dc" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="brand-t"><b>Enaks</b><small>Auto &amp; Transportation</small></span></a>
  <nav class="nav" aria-label="Main">{nav}</nav>
  <a class="head-phone" href="tel:{TEL}">{ico(I['phone'])}{PHONE}</a>
  <a class="btn" href="contact.html">Request a ride {ARR}</a>
@@ -109,13 +110,13 @@ def page(fname, title, desc, main):
 </main>
 <footer class="site-foot"><div class="shell">
  <div class="foot-grid">
-  <div><a class="brand" href="index.html" aria-label="ENAKS home"><b>ENAKS<i>.</i></b><small>AUTO AND TRANSPORTATIONS LLC</small></a>
+  <div><a class="brand" href="index.html" aria-label="ENAKS home"><svg class="logo-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1e2d4f"/><path d="M44.45 12.07A23.5 23.5 0 0 1 29.54 55.37" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M21.70 53.12A23.5 23.5 0 0 1 28.73 8.73" stroke="#8fae8b" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="M26 22.5h13.5M26 32h10M26 41.5h13.5M26 22.5v19" stroke="#f1e9dc" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="brand-t"><b>Enaks</b><small>Auto &amp; Transportation</small></span></a>
    <p>Thoughtful transportation and auto services, coordinated around the people who count on us. Based in Georgia. Availability is confirmed for each request.</p></div>
   <div><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="business.html">Business and government</a></li><li><a href="funding.html">Funding and community</a></li><li><a href="about.html">About</a></li></ul></div>
   <div><h2>Requests</h2><ul><li><a href="contact.html#svc-{slug(SERVICES[0])}">Request a ride</a></li><li><a href="contact.html#svc-medical-courier-services">Courier request</a></li><li><a href="contact.html#quote">Quote for a bid</a></li><li><a href="contact.html#teaming">Teaming</a></li></ul></div>
   <div><h2>Talk to us</h2><ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>For emergencies, call 911.</li></ul></div>
  </div>
- <div class="foot-base"><span>&copy; <span id="year">2026</span> {LEGAL}</span><span><a href="privacy.html">Privacy</a></span></div>
+ <div class="foot-base"><span>&copy; <span id="year">2026</span> {LEGAL}</span><span>Photos courtesy of <a href="https://www.pexels.com" rel="noopener">Pexels</a> · <a href="privacy.html">Privacy</a></span></div>
 </div></footer>
 <div class="callbar"><a class="btn" href="tel:{TEL}">{ico(I['phone'])} Call</a><a class="btn btn--light" href="contact.html">Request a ride</a></div>
 </body>
@@ -145,20 +146,43 @@ transit = ''.join(f'<li class="station"><h3><a href="services.html#{gid}">{gname
 pages = {}
 pages['index.html'] = ('ENAKS Auto and Transportations | Medical transportation, courier, towing and auto services in Georgia',
  'Non-emergency medical transportation, airport and group trips, medical delivery and courier, towing, hauling and mobile auto services. Call (404) 354-7930 or send a request.',
- f'''<section class="hero"><div class="shell hero-grid">
- <div>
-  <p class="kicker">Here for the moments that matter</p>
-  <h1>Care in every journey.</h1>
-  <p class="lead">Rides to appointments, medical deliveries, airport and group trips, towing and auto care, coordinated by people who listen first.</p>
-  <div class="actions"><a class="btn" href="contact.html#svc-{slug(SERVICES[0])}">Request a ride {ARR}</a><a class="btn btn--ghost" href="contact.html#svc-medical-delivery-services">Request a delivery</a></div>
-  <p class="hero-note">{ico(I['phone'])}<span>Prefer to talk? Call <a href="tel:{TEL}">{PHONE}</a>.</span></p>
+ f'''<section class="showcase" aria-label="Our services">
+ <picture class="sc-photo"><source media="(max-width: 680px)" srcset="assets/hero-transport-small.webp"><img src="assets/hero-transport.webp" alt="A driver offering a steadying hand to an older passenger stepping out of a van" width="1600" height="900" fetchpriority="high"></picture>
+ <div class="sc-reveal" aria-hidden="true"></div>
+ <div class="sc-top">
+  <p class="sc-tag">Care in<br><em>every journey</em></p>
+  <div class="sc-head"><p class="kicker" style="color:#a9c2a4">North Metro Atlanta</p><h1>Transportation handled with <em>quiet care.</em></h1>
+   <p class="sc-sub">Medical rides, courier runs, airport and group travel, towing and auto services across North Metro Atlanta. One call, one point of contact.</p>
+   <div class="actions"><a class="btn" href="contact.html">Send a request {ARR}</a><a class="btn btn--ghost" href="tel:{TEL}">Call {PHONE}</a></div></div>
  </div>
- <figure class="route-card" style="margin:0">
-  <picture><source media="(max-width: 680px)" srcset="assets/hero-transport-small.webp"><img src="assets/hero-transport.webp" alt="An older woman getting a helping hand as she steps out of a passenger van" width="1600" height="900" fetchpriority="high"></picture>
-  {hero_svg}
-  <figcaption class="route-status"><span class="live" aria-live="off">Route in progress</span><button class="motion-btn" type="button" aria-pressed="false">Pause motion</button></figcaption>
- </figure>
-</div></section>
+ <div class="sc-cols"><div class="sc-col" data-i="0" id="sc-medical"><img class="sc-bg" src="https://images.pexels.com/photos/35831410/pexels-photo-35831410.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A driver helping a woman in a wheelchair board an accessible van by lift" loading="lazy" decoding="async">
+  <button class="sc-trigger" type="button" aria-expanded="false" aria-controls="sc-panel-medical"><span class="sc-num">01</span><span class="sc-label">Medical<br>Rides</span></button>
+  <div class="sc-panel" id="sc-panel-medical"><p>Rides to appointments, dialysis, therapy and outpatient visits, with drivers who wait and confirm timing first. Non-emergency only.</p><a class="sc-link" href="contact.html#svc-non-emergency-medical-transportation">Request a ride {ARR}</a></div>
+ </div><div class="sc-col" data-i="1" id="sc-delivery"><img class="sc-bg" src="https://images.pexels.com/photos/6869055/pexels-photo-6869055.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A smiling woman receiving packages from a delivery driver" loading="lazy" decoding="async">
+  <button class="sc-trigger" type="button" aria-expanded="false" aria-controls="sc-panel-delivery"><span class="sc-num">02</span><span class="sc-label">Delivery<br>&amp; Courier</span></button>
+  <div class="sc-panel" id="sc-panel-delivery"><p>Scheduled and same-day runs for pharmacies, clinics and labs: prescriptions, supplies and approved medical materials.</p><a class="sc-link" href="contact.html#svc-medical-courier-services">Request a courier {ARR}</a></div>
+ </div><div class="sc-col" data-i="2" id="sc-passenger"><img class="sc-bg" src="https://images.pexels.com/photos/7446974/pexels-photo-7446974.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A couple loading luggage into the back of a car" loading="lazy" decoding="async">
+  <button class="sc-trigger" type="button" aria-expanded="false" aria-controls="sc-panel-passenger"><span class="sc-num">03</span><span class="sc-label">Airport<br>&amp; Groups</span></button>
+  <div class="sc-panel" id="sc-panel-passenger"><p>Airport pickups and luggage runs, corporate travel, events and personalised trips, coordinated by one point of contact.</p><a class="sc-link" href="contact.html#svc-airport-luggage-transfers-delivery">Plan a trip {ARR}</a></div>
+ </div><div class="sc-col" data-i="3" id="sc-auto"><img class="sc-bg" src="https://images.pexels.com/photos/17429097/pexels-photo-17429097.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A tow operator loading a pickup truck onto a flatbed" loading="lazy" decoding="async">
+  <button class="sc-trigger" type="button" aria-expanded="false" aria-controls="sc-panel-auto"><span class="sc-num">04</span><span class="sc-label">Towing<br>&amp; Auto</span></button>
+  <div class="sc-panel" id="sc-panel-auto"><p>Towing, mobile mechanics, hauling and fleet support that keeps your vehicles, and your day, moving.</p><a class="sc-link" href="contact.html#svc-towing-services">Get help {ARR}</a></div>
+ </div></div>
+</section>
+
+<section class="gallery" aria-label="What we move">
+ <div class="shell"><p class="kicker">What we move</p><h2 class="g-title">People, parcels and <em>parts</em>, handled with care.</h2></div>
+ <div class="g-grid shell"><figure class="g-item wide"><img src="https://images.pexels.com/photos/5025635/pexels-photo-5025635.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Couriers sorting cardboard packages inside a delivery truck" loading="lazy" decoding="async" width="1200" height="800"><figcaption>Packages &amp; parcels</figcaption></figure><figure class="g-item tall"><img src="https://images.pexels.com/photos/35831412/pexels-photo-35831412.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A wheelchair user and an assistant using a van ramp" loading="lazy" decoding="async" width="1200" height="800"><figcaption>Wheelchair-friendly rides</figcaption></figure><figure class="g-item "><img src="https://images.pexels.com/photos/34277926/pexels-photo-34277926.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A brake caliper and disc in a clean workshop" loading="lazy" decoding="async" width="1200" height="800"><figcaption>Parts &amp; mobile repair</figcaption></figure><figure class="g-item wide"><img src="https://images.pexels.com/photos/6407433/pexels-photo-6407433.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A driver loading packages into a white van on a residential street" loading="lazy" decoding="async" width="1200" height="800"><figcaption>Same-day routes</figcaption></figure><figure class="g-item "><img src="https://images.pexels.com/photos/13432250/pexels-photo-13432250.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A courier delivering a package to a front door" loading="lazy" decoding="async" width="1200" height="800"><figcaption>To the doorstep</figcaption></figure></div>
+</section>
+
+<section class="globe-sec" aria-label="Where we start">
+ <div class="shell globe-wrap">
+  <div class="globe-copy"><p class="kicker" style="color:#a9c2a4">Based in North Metro Atlanta</p><h2>Every route starts <em>close to home.</em></h2>
+   <p>Rides, deliveries and roadside help coordinated from Peachtree Corners and across North Metro Atlanta. Drag the globe to look around.</p>
+   <div class="actions"><a class="btn btn--light" href="services.html">Explore services {ARR}</a></div></div>
+  <div class="globe-stage"><canvas id="globe" width="640" height="640" role="img" aria-label="Interactive globe centered on Atlanta, Georgia"></canvas><span class="globe-pin-label" aria-hidden="true">Atlanta, GA</span></div>
+ </div>
+</section>
 
 <section class="section section--white"><div class="shell">
  <div class="head-row"><h2>Four ways we can help, one point of contact.</h2><div><p>Everyday travel, healthcare deliveries and practical auto support. Service area and availability are confirmed for each request.</p><a class="text-link" href="services.html">See all 11 services {ARR}</a></div></div>
@@ -337,7 +361,7 @@ with open(os.path.join(ROOT, 'src', 'site.js')) as fh: _js = fh.read().replace("
 with open(os.path.join(OUT, 'assets', 'site.js'), 'w') as fh: fh.write(_js)
 for f in ('hero-transport.webp', 'hero-transport-small.webp'): shutil.copy(os.path.join(ROOT, 'src', 'img', f), os.path.join(OUT, 'assets', f))
 with open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w') as fh:
-    fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0b1f33"/><path d="M8 23c4 0 4-6 8-6s4-6 8-6" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="11" r="3" fill="#ffb23f"/></svg>')
+    fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1e2d4f"/><path d="M44.45 12.07A23.5 23.5 0 0 1 29.54 55.37" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M21.70 53.12A23.5 23.5 0 0 1 28.73 8.73" stroke="#8fae8b" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="M26 22.5h13.5M26 32h10M26 41.5h13.5M26 22.5v19" stroke="#f1e9dc" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>')
 for fname, (t, d, m) in pages.items():
     with open(os.path.join(OUT, fname), 'w') as fh: fh.write(page(fname, t, d, m))
 with open(os.path.join(OUT, 'robots.txt'), 'w') as fh: fh.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {SITE}/sitemap.xml\n' if SITE else ''))
