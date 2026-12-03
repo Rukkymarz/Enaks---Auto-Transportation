@@ -51,6 +51,50 @@
   // ---- year ----
   var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
 
+  // ---- v2: editorial column showcase (hover/focus reveal + click expand) ----
+  var sc = document.querySelector('.showcase');
+  if (sc) {
+    var cols = Array.prototype.slice.call(sc.querySelectorAll('.sc-col'));
+    var setReveal = function (i) {
+      if (i < 0) { sc.style.setProperty('--l', '50%'); sc.style.setProperty('--r', '50%'); return; }
+      var w = 100 / cols.length, open = sc.getAttribute('data-open');
+      if (open !== null) { var c = cols[i].getBoundingClientRect(), b = sc.getBoundingClientRect();
+        sc.style.setProperty('--l', ((c.left - b.left) / b.width * 100) + '%'); sc.style.setProperty('--r', ((b.right - c.right) / b.width * 100) + '%'); return; }
+      sc.style.setProperty('--l', (i * w) + '%'); sc.style.setProperty('--r', ((cols.length - 1 - i) * w) + '%');
+    };
+    var current = function () { var o = sc.getAttribute('data-open'); return o === null ? -1 : +o; };
+    cols.forEach(function (col, i) {
+      var t = col.querySelector('.sc-trigger');
+      col.addEventListener('pointerenter', function () { cols.forEach(function (c) { c.classList.remove('is-on'); }); col.classList.add('is-on'); setReveal(i); });
+      col.addEventListener('pointerleave', function () { col.classList.remove('is-on'); setReveal(current()); });
+      t.addEventListener('focus', function () { setReveal(i); });
+      t.addEventListener('blur', function () { setReveal(current()); });
+      t.addEventListener('click', function () {
+        var open = current() === i;
+        cols.forEach(function (c) { c.classList.remove('is-open'); c.querySelector('.sc-trigger').setAttribute('aria-expanded', 'false'); });
+        if (open) sc.removeAttribute('data-open');
+        else { sc.setAttribute('data-open', String(i)); col.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); }
+        setTimeout(function () { setReveal(open ? -1 : i); }, reduce ? 0 : 720);
+        setReveal(open ? -1 : i);
+      });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current() > -1) { var i = current(); cols[i].querySelector('.sc-trigger').click(); } });
+  }
+
+  // ---- v2: quiet scroll reveal ----
+  (function () {
+    var sel = '.head-row, .svc, .values li, ol.steps li, .station, .ways > *, .statement > *, .cta > *, .page-hero .shell > *, .codes, .note, .form, .cols > *';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (reduce || !('IntersectionObserver' in window) || !els.length) return;
+    els.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return els.indexOf(c) > -1; });
+      el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 90 + 'ms'); el.classList.add('rv');
+    });
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: .12 });
+    els.forEach(function (el) { ro.observe(el); });
+    setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 6000);
+  })();
+
   // ---- enquiry form -> /api/request ----
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -107,4 +151,5 @@
       .catch(function (err) { say((err.name === 'AbortError' ? 'The connection timed out.' : err.message) + ' You can also call <a href="tel:+14043547930">(404) 354-7930</a>.', 'error'); })
       .then(function () { clearTimeout(t); b.disabled = false; b.innerHTML = label; });
   });
+
 })();
