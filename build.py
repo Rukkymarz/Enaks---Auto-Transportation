@@ -116,7 +116,7 @@ def page(fname, title, desc, main):
   <div><h2>Requests</h2><ul><li><a href="contact.html#svc-{slug(SERVICES[0])}">Request a ride</a></li><li><a href="contact.html#svc-medical-courier-services">Courier request</a></li><li><a href="contact.html#quote">Quote for a bid</a></li><li><a href="contact.html#teaming">Teaming</a></li></ul></div>
   <div><h2>Talk to us</h2><ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>For emergencies, call 911.</li></ul></div>
  </div>
- <div class="foot-base"><span>&copy; <span id="year">2026</span> {LEGAL}</span><span>Photos courtesy of <a href="https://www.pexels.com" rel="noopener">Pexels</a> · <a href="privacy.html">Privacy</a></span></div>
+ <div class="foot-base"><span>&copy; <span id="year">2026</span> {LEGAL}</span><span><a href="privacy.html">Privacy</a></span></div>
 </div></footer>
 <div class="callbar"><a class="btn" href="tel:{TEL}">{ico(I['phone'])} Call</a><a class="btn btn--light" href="contact.html">Request a ride</a></div>
 </body>
