@@ -12,3 +12,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+
+# Always serve from the real domain, never the netlify.app address
+[[redirects]]
+  from = "https://eautoandtransport.netlify.app/*"
+  to = "https://eautoandtransport.com/:splat"
+  status = 301
+  force = true
