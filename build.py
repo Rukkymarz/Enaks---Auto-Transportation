@@ -86,18 +86,19 @@ def page(fname, title, desc, main):
 <meta name="description" content="{E(desc)}">
 {canon}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="assets/hero-transport.webp">
-<meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f1e9dc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Didact+Gothic&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script src="assets/site.js" defer></script>
 </head>
 <body{" data-preview" if A.preview else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="shell head-in">
- <a class="brand" href="index.html" aria-label="ENAKS home"><b>ENAKS<i>.</i></b><small>AUTO AND TRANSPORTATIONS LLC</small></a>
+ <a class="brand" href="index.html" aria-label="ENAKS home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1e2d4f"/><path d="M15 14h17M15 24h12M15 34h17" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round"/><path d="M15 14v20" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="24" r="3.6" fill="#8fae8b"/></svg><span class="brand-t"><b>Enaks</b><small>Auto &amp; Transportation</small></span></a>
  <nav class="nav" aria-label="Main">{nav}</nav>
  <a class="head-phone" href="tel:{TEL}">{ico(I['phone'])}{PHONE}</a>
  <a class="btn" href="contact.html">Request a ride {ARR}</a>
@@ -109,7 +110,7 @@ def page(fname, title, desc, main):
 </main>
 <footer class="site-foot"><div class="shell">
  <div class="foot-grid">
-  <div><a class="brand" href="index.html" aria-label="ENAKS home"><b>ENAKS<i>.</i></b><small>AUTO AND TRANSPORTATIONS LLC</small></a>
+  <div><a class="brand" href="index.html" aria-label="ENAKS home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1e2d4f"/><path d="M15 14h17M15 24h12M15 34h17" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round"/><path d="M15 14v20" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="24" r="3.6" fill="#8fae8b"/></svg><span class="brand-t"><b>Enaks</b><small>Auto &amp; Transportation</small></span></a>
    <p>Thoughtful transportation and auto services, coordinated around the people who count on us. Based in Georgia. Availability is confirmed for each request.</p></div>
   <div><h2>Explore</h2><ul><li><a href="services.html">Services</a></li><li><a href="business.html">Business and government</a></li><li><a href="funding.html">Funding and community</a></li><li><a href="about.html">About</a></li></ul></div>
   <div><h2>Requests</h2><ul><li><a href="contact.html#svc-{slug(SERVICES[0])}">Request a ride</a></li><li><a href="contact.html#svc-medical-courier-services">Courier request</a></li><li><a href="contact.html#quote">Quote for a bid</a></li><li><a href="contact.html#teaming">Teaming</a></li></ul></div>
@@ -150,7 +151,7 @@ pages['index.html'] = ('ENAKS Auto and Transportations | Medical transportation,
  <div class="sc-reveal" aria-hidden="true"></div>
  <div class="sc-top">
   <p class="sc-tag">Care in<br><em>every journey</em></p>
-  <div class="sc-head"><h1>Transportation<br>handled with<br>quiet care.</h1>
+  <div class="sc-head"><p class="kicker" style="color:#a9c2a4">North Metro Atlanta</p><h1>Transportation handled with <em>quiet care.</em></h1>
    <p class="sc-sub">Medical rides, courier runs, airport and group travel, towing and auto services across North Metro Atlanta. One call, one point of contact.</p>
    <div class="actions"><a class="btn" href="contact.html">Send a request {ARR}</a><a class="btn btn--ghost" href="tel:{TEL}">Call {PHONE}</a></div></div>
  </div>
@@ -346,7 +347,7 @@ with open(os.path.join(ROOT, 'src', 'site.js')) as fh: _js = fh.read().replace("
 with open(os.path.join(OUT, 'assets', 'site.js'), 'w') as fh: fh.write(_js)
 for f in ('hero-transport.webp', 'hero-transport-small.webp'): shutil.copy(os.path.join(ROOT, 'src', 'img', f), os.path.join(OUT, 'assets', f))
 with open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w') as fh:
-    fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0b1f33"/><path d="M8 23c4 0 4-6 8-6s4-6 8-6" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="11" r="3" fill="#ffb23f"/></svg>')
+    fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#1e2d4f"/><path d="M15 14h17M15 24h12M15 34h17M15 14v20" stroke="#f1e9dc" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="24" r="3.6" fill="#8fae8b"/></svg>')
 for fname, (t, d, m) in pages.items():
     with open(os.path.join(OUT, fname), 'w') as fh: fh.write(page(fname, t, d, m))
 with open(os.path.join(OUT, 'robots.txt'), 'w') as fh: fh.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {SITE}/sitemap.xml\n' if SITE else ''))
